@@ -1,3 +1,5 @@
+#uses code from Stack Overflow, Google, Claude.ai
+
 import re
 import random
 from collections import Counter
