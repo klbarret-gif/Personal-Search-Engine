@@ -1,4 +1,6 @@
 #uses code from Stack Overflow, Google, Claude.ai
+#fill in slashed areas and general terms with user-specific information
+
 
 import re
 import random
