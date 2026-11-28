@@ -1,6 +1,16 @@
 # Personal-Search-Engine
 An experimental follow-up on the Personal Digital Lexicon from last semester
 
+## An update:
+
+<img width="765" height="205" alt="Screenshot 2026-11-27 205107" src="https://github.com/user-attachments/assets/7568e50b-1d49-464d-883d-867a24273cf3" />
+
+
+I managed to emulate some aspects of a search engine using my messages from March 2023 to April 2026. This is over 150k messages. A user begins typing a phrase. Pressing the 'enter' key or clicking the *Search* button, if the two or three word phrase is a common one I have said, it fills in the rest of the input with a statement I have said. 
+
+
+The *A Closer Look* button sends viewers to a page of the two and three phrase words that will prompt a result. 
+
 
 ## What I had last time:
 
@@ -109,6 +119,7 @@ I realize that even though I filtered to only exclusively look at what I wrote, 
 I used Claude to figure out the library and lines of code that allows me to filter out the common English names, just in case I do not hard code around all of them. I did not share any of the files with it. I just told it I had a list of sentences. Honestly after how easy the result was, I knew I should keep haunting Stack Overflow, W3schools, Reddit, and other help forums for answers that are pretty straightforward. Its the fun and frustrating part of learning.
 
 I would like this project to be made primarily by my struggles remembering Python and what I learn from other real people. If I do use AI, it would be to figure out weird bugs like the ones I ran into in this experiment.
+
 
 
 
