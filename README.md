@@ -6,13 +6,22 @@ An experimental follow-up on the Personal Digital Lexicon from last semester
 <img width="765" height="205" alt="Screenshot 2026-11-27 205107" src="https://github.com/user-attachments/assets/7568e50b-1d49-464d-883d-867a24273cf3" />
 
 
-I managed to emulate some aspects of a search engine using my messages from March 2023 to April 2026. This is over 150k messages. A user begins typing a phrase. Pressing the 'enter' key or clicking the *Search* button, if the two or three word phrase is a common one I have said, it fills in the rest of the input with a statement I have said. 
+I managed to emulate some aspects of a search engine using my messages from March 2023 to April 2026. This is over 150k messages. A user begins typing a phrase on the homepage. Pressing the 'enter' key or clicking the *Search* button, if the two or three word phrase is a common one I have said, it fills in the rest of the input with a statement I have said. **The font is my handwriting!**
 
+<img width="765" height="205" alt="Screenshot 2026-11-27 205151" src="https://github.com/user-attachments/assets/d88f20b9-10fe-48eb-b28e-c48de3d9404b" />
 
 The *A Closer Look* button sends viewers to a page of the two and three phrase words that will prompt a result. 
 
+<img width="765" height="205" alt="Screenshot 2026-11-27 205356" src="https://github.com/user-attachments/assets/118755a5-85b1-4285-8756-09c9f72cfb4a" />
 
-## What I had last time:
+The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky Button". When a phrase is typed, it shows a sentence I have said starting with the phrase and generates 5 sentences that I have said that are either related topically or share the same starting phrase. 
+
+<img width="765" height="205" alt="Screenshot 2026-11-27 205519" src="https://github.com/user-attachments/assets/0e8726d8-a916-4cdf-bccb-287563df084d" />
+
+<img width="765" height="205" alt="Screenshot 2026-11-27 205635" src="https://github.com/user-attachments/assets/50eac21b-8ff7-40a3-bdd6-8977e6c796bd" />
+
+
+## From Beginning Experiment: Reviewing What I had last time:
 
 When I rushed this project after a last minute pivot in my internet collection assignment, I managed to get my slow and prone to dying laptop to run a chrome extension overnight to get over 150,000 of my messages onto a series of files. Thanks to people years ago on Stack Overflow and Google (unfortunately includes the AI-generated results too), I was able to read and edit those files with some lines of Python code to see my most common bigrams, or two word combinations. I was also able to get some fun emoji statistics. 
 
