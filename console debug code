@@ -1,0 +1,263 @@
+import re
+import random
+from collections import Counter
+from itertools import tee, islice
+import pandas as pd
+import nltk
+from pathlib import Path
+nltk.download('names', quiet=True)  # one-time download, skipped if already present
+from nltk.corpus import names
+
+
+
+nameList = {n.lower() for n in names.words()}
+otherNameList=["list of names to remove for privacy"]
+
+
+DATA_DIR = Path(__file__).parent / "messages"
+
+frames=[]
+for i in range(151):
+  index=i+1
+  fileName="fileName"+str(index)+".csv"
+  allMsg=pd.read_csv(DATA_DIR / fileName,usecols=["content"])
+  frames.append(allMsg)
+
+#ngram total counters
+bijectTotal=Counter()
+trijectTotal=Counter()
+
+def ngrams(lst, n):
+  tlst = lst
+  while True:
+    a, b = tee(tlst)
+    l = tuple(islice(a, n))
+    if len(l) == n:
+      yield l
+      next(b)
+      tlst = b
+    else:
+      break
+
+def filterList(arr):
+  filteredList=["undefined" if w.isupper() and w.strip('.,!?;:"\'').lower() in nameList else w for w in arr]
+  filteredList=["undefined" if w.strip('.,!?;:"\'').lower() in otherNameList else w for w in filteredList]
+  
+  return filteredList
+
+#filter dataframe so only looking at messages, then get bi and trigrams
+df=pd.concat(frames, ignore_index=True)
+df.fillna(" ", inplace=True)
+allMsg_s=df.astype(str)
+all_values = allMsg_s.stack().tolist()
+single_line = " ".join(all_values)
+words = re.findall(r"\w+", single_line) #, re.IGNORECASE
+c=Counter(ngrams(words, 2)) #list of tuples
+c2=Counter(ngrams(words,3))
+bijectTotal.update(c)
+trijectTotal.update(c2)
+allSentences=all_values
+
+
+#functions helping filtering and searching
+
+def fixI(tupleString):
+   newString=""
+   for word in tupleString:
+      if word=="i":
+         newString= newString+" I"
+      else:
+         newString= newString+ " "+word
+   return tuple(newString.split())
+
+def isContraction(word):
+   if (word=="t" or word=="ve" or word=="re" or word=="s" or word=="m" or word=="ll" or word=="m"):
+      return True
+   else:
+      return False
+
+def fixCon(ngram):
+   n=len(ngram)
+   if (n==2):
+      firstWord,secondWord=ngram
+      if (isContraction(secondWord)):
+         return (firstWord+secondWord)
+      else:
+         return ngram
+   if (n==3):
+      firstWord,secondWord,thirdWord=ngram
+      if (isContraction(secondWord)):
+         return (firstWord+secondWord,thirdWord)
+      elif (isContraction(thirdWord)):
+         return (firstWord,secondWord+thirdWord)
+      else:
+         return ngram
+   return ngram
+
+def getUppercaseNgrams(bijectTotal,trijectTotal):
+   upperBijectTotals=Counter()
+   upperTrijectTotals=Counter()
+   allBijects=list(bijectTotal.elements())
+   allTrijects=list(trijectTotal.elements())
+   for biject in allBijects:
+      firstWord, secondWord=biject
+      if firstWord[0].isupper():
+         biject=fixI(biject)
+         biject=fixCon(biject)
+         upperBijectTotals.update([biject])
+   for triject in allTrijects:
+      firstWord, secondWord,thirdWord =triject
+      if firstWord[0].isupper():
+         triject=fixI(triject)
+         triject=fixCon(triject)
+         upperTrijectTotals.update([triject])
+   searchBases= upperBijectTotals.most_common(100)+upperTrijectTotals.most_common(100)
+   return searchBases
+
+def notPersonal(sentence):
+   if ("you" in sentence):
+      return False
+   elif ("your" in sentence):
+      return False
+   elif("him" in sentence or "he" in sentence):
+      return False
+   elif ("her" in sentence or "she" in sentence):
+      return False
+   elif ("we" in sentence):
+         return False
+   // elif (additional filters if needed):
+   //          return False
+   else:
+      return True
+
+def createTermList(allSentences,searchTerm):
+  searchTermSentences=[]
+  for sentence in allSentences:
+    sentenceList=sentence.split()
+    if searchTerm.lower() in sentence.lower() and (searchTerm.lower().split()==sentence.lower().split()[:3] or searchTerm.lower().split()==sentence.lower().split()[:2]):
+      editedSentence=filterList(sentenceList)
+      if (notPersonal(editedSentence)):
+        searchTermSentences.append(editedSentence)
+  return searchTermSentences
+
+def createTermList2(allSentences,searchTerm):
+  searchTermSentences=[]
+  for sentence in allSentences:
+    sentenceList=sentence.split()
+    if searchTerm.lower() in sentence.lower():
+      editedSentence=filterList(sentenceList)
+      if (notPersonal(editedSentence)):
+        searchTermSentences.append(editedSentence)
+  return searchTermSentences
+
+def displayRandomSentence(searchTermSentences,searchTerm):
+  if (len(searchTermSentences)!=0):
+    index=random.randint(0,len(searchTermSentences)-1)
+    phrase=" ".join(searchTermSentences[index])
+    phraseCopy=phrase.lower()
+    statementStart=phraseCopy.find(searchTerm.lower())
+    return phrase[statementStart:]
+  else:
+    return "Nan"
+
+def displayRandomSentence2(searchTermSentences):
+  if (len(searchTermSentences)!=0):
+    index=random.randint(0,len(searchTermSentences)-1)
+    phrase=" ".join(searchTermSentences[index])
+    return phrase
+  else:
+    return "Nan"
+
+
+#return search string
+searchBases=getUppercaseNgrams(bijectTotal,trijectTotal)
+
+
+searchBase=""
+def search(query):
+   if (query.lower().strip()=="my mom"):
+      return query
+   for ngram in searchBases:
+        nTerm,num=ngram
+        nTermString=" ".join(nTerm)
+        if (query.lower()==nTermString.lower()):
+            searchTermSentences=createTermList(allSentences,query)
+            # print(searchTermSentences)
+            result=displayRandomSentence(searchTermSentences,query)
+            return result
+   queryList=query.split()
+  #  print(queryList)
+   editedQuery=filterList(queryList)
+   return " ".join(editedQuery)
+
+def displayData():
+   resultString="Try: "
+   for ngram in searchBases:
+      phraseTuple,num=ngram
+      phrase=" ".join(phraseTuple)
+      resultString+=phrase+ ", "
+   return resultString
+
+
+question=input("Enter term: ")
+qNoCon=re.sub(r'[^a-zA-Z0-9\s]', '', question)
+
+searchResult=search(qNoCon)
+print(searchResult)
+
+
+topics = {
+    "topic #1": {"phrases related to topic"},
+    "topic #2": {"phrases related to topic"},
+    "topic #3": {"phrases related to topic"}
+}
+
+def stripToBase(word):
+   if (len(word)<2): return
+   if (word.endswith("s") and word[-2] not in "aeious"):
+      return word[:-1]
+   elif (word.endswith("ed") or word.endswith("en") or word.endswith("er")):
+      return word[:-2]
+   elif (word.endswith("ing")):
+       return word[:-3]
+   elif (word.endswith("sion") or word.endswith("ness")):
+          return word[:-4]
+   else:
+      return word
+
+
+
+def guess_topic(sentence):
+    words = set(re.findall(r'\b\w+\b', sentence.lower()))
+    baseWords=set()
+
+    for word in words:
+       baseWords.add(stripToBase(word))
+
+    words=baseWords
+    
+    # Score each topic by counting matching words
+    scores = {topic: len(words & keywords) for topic, keywords in topics.items()}
+    best_topic = max(scores, key=scores.get)
+    
+    return best_topic if scores[best_topic] > 0 else "unknown"
+
+
+
+def otherResults(sentence,query):
+   relatedRes=[]
+   altTopic=guess_topic(sentence)
+   if (altTopic!="unknown"):
+      possibleSentences=[]
+      for topic in topics[altTopic]:
+         possibleSentences+=createTermList2(allSentences,topic)
+      for i in range(5):
+         relatedRes.append(displayRandomSentence2(possibleSentences))
+   else:
+      for i in range(5):
+         relatedRes.append(search(query))
+   return relatedRes
+
+
+print(otherResults(searchResult, qNoCon))
+
