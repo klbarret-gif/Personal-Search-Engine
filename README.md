@@ -22,7 +22,7 @@ The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky But
 
 <br>
 
-I filtered out names and phrases that would reveal the information of those I spoke about for their security. It likely has flaws even after playing it for hours. I want the information revealed to pertain to me.
+I filtered out names and phrases that would reveal the information of those I spoke about for their security. It likely has flaws even after playing it for hours. I want the information revealed to pertain to me so I will edit as I go.
 
 <br>
 
