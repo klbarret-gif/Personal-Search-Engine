@@ -1,7 +1,9 @@
 # All Access: A Personal Search Engine
 An experimental follow-up on the Personal Digital Lexicon from last semester. The final version uses Python to analyze the files, Flask to send them to an HTML file that directs a CSS file and Javascript file using p5.js. The layout is inspired by the Google homepage in 2007, my birth year. Attached is the template code that works in the console.
 
-## An update:
+Link to [video documentation](https://youtu.be/A8EZfyn9cew)
+
+## Documentation:
 
 <img width="765" height="205" alt="Screenshot 2026-11-27 205107" src="https://github.com/user-attachments/assets/7568e50b-1d49-464d-883d-867a24273cf3" />
 
