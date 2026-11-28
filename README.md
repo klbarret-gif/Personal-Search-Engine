@@ -1,5 +1,5 @@
 # Personal-Search-Engine
-An experimental follow-up on the Personal Digital Lexicon from last semester
+An experimental follow-up on the Personal Digital Lexicon from last semester. Attached is the template code that works in the console.
 
 ## An update:
 
