@@ -3,7 +3,7 @@ An experimental follow-up on the Personal Digital Lexicon from last semester. Th
 
 Link to [video documentation](https://youtu.be/A8EZfyn9cew)
 
-*Some code is from users on Stack Overflow, W3Schools, Flask tutorial on Visual Studio Code, Google, and Claude.ai. Stack Overflow and W3Schools sourced the ngram function and use of Counter. The Flask tutorial, Google, and Claude.ai were used for implementing the communication between the Python and Javascript file. Google and Claude.ai helped implement libraries and my lists to filter out personally identifying information and organize sentences into my defined topics. The chrome extension Discrub was used to scrape the messages into csv files. The rest was done by me. I did not share any personal information with AI when consulted. I would state I had a data type a function either used or returned*
+*Some code is from users on Stack Overflow, W3Schools, Flask tutorial on Visual Studio Code, Google, and Claude.ai. Stack Overflow and W3Schools sourced the ngram function and use of Counter. The Flask tutorial, Google, and Claude.ai were used for implementing the communication between the Python and Javascript file. Google and Claude.ai helped implement libraries and my lists to filter out personally identifying information and organize sentences into my defined topics. The chrome extension Discrub was used to scrape the messages into csv files. The rest was done by me. I did not share any personal information or files with AI when consulted. I would state I had a data type a function either used or returned*
 
 ## Documentation:
 
