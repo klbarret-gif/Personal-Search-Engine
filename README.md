@@ -3,7 +3,7 @@ An experimental follow-up on the Personal Digital Lexicon from last semester. Th
 
 Link to [video documentation](https://youtu.be/A8EZfyn9cew)
 
-Some code was used from Stack Overflow, Flask tutorial on Visual Studio Code, Google, and Claude.ai
+Some code was used from Stack Overflow, Flask tutorial on Visual Studio Code, Google, and Claude.ai. The rest was done by me.
 
 ## Documentation:
 
