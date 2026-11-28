@@ -20,6 +20,8 @@ The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky But
 
 <img width="765" height="205" alt="Screenshot 2026-11-27 205635" src="https://github.com/user-attachments/assets/50eac21b-8ff7-40a3-bdd6-8977e6c796bd" />
 
+<br>
+<br>
 
 ## From Beginning Experiment: Reviewing what I had last time:
 
