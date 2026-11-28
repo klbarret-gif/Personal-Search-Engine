@@ -30,7 +30,7 @@ I filtered out names and phrases that would reveal the information of those I sp
 
 <br>
 
-## Beginning experiment: Reviewing what I had last time
+## Beginning experiment: Reviewing what I had last time and making it better
 
 When I rushed this project after a last minute pivot in my internet collection assignment, I managed to get my slow and prone to dying laptop to run a chrome extension overnight to get over 150,000 of my messages onto a series of files. Thanks to people years ago on Stack Overflow and Google (unfortunately includes the AI-generated results too), I was able to read and edit those files with some lines of Python code to see my most common bigrams, or two word combinations. I was also able to get some fun emoji statistics. 
 
