@@ -175,8 +175,8 @@ searchBases=getUppercaseNgrams(bijectTotal,trijectTotal)
 
 searchBase=""
 def search(query):
-   if (query.lower().strip()=="my mom"):
-      return query
+   //if (query.lower().strip()=="hardcoded bi or trigram here to avoid for personal security"):
+      //return query
    for ngram in searchBases:
         nTerm,num=ngram
         nTermString=" ".join(nTerm)
