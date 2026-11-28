@@ -21,9 +21,12 @@ The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky But
 <img width="765" height="205" alt="Screenshot 2026-11-27 205635" src="https://github.com/user-attachments/assets/50eac21b-8ff7-40a3-bdd6-8977e6c796bd" />
 
 <br>
+
+I filtered out names and phrases that would reveal the information of those I spoke about for their security. It likely has flaws even after playing it for hours. I want the information revealed to pertain to me.
+
 <br>
 
-## From Beginning Experiment: Reviewing what I had last time:
+## Beginning experiment: Reviewing what I had last time:
 
 When I rushed this project after a last minute pivot in my internet collection assignment, I managed to get my slow and prone to dying laptop to run a chrome extension overnight to get over 150,000 of my messages onto a series of files. Thanks to people years ago on Stack Overflow and Google (unfortunately includes the AI-generated results too), I was able to read and edit those files with some lines of Python code to see my most common bigrams, or two word combinations. I was also able to get some fun emoji statistics. 
 
