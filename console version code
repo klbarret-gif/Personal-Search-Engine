@@ -1,6 +1,6 @@
-#some code derived from Stack Overflow, Google, and Claude.ai
-#change generic terms and commented code to specific names to use
-
+#working version for Python console I used for debugging
+#change arbitrary or commented out code with specific information
+#some code from Stack Overflow, Google, and Claude.ai
 
 from os import terminal_size
 import re
@@ -14,11 +14,11 @@ nltk.download('names', quiet=True)
 from nltk.corpus import names
 
 nameList = {n.lower() for n in names.words()}
-otherNameList=[#insert names/terms not filtered by library to censor]
+otherNameList=["names or terms to remove"]
 
-topic1= {"set", "of", "related", "terms", "one"}
-topic2={"set", "of", "related", "terms", "two"}
-topic3={"set", "of", "related", "terms", "three"}
+topic1= {"terms", "in", "topic"}
+topic2={"terms", "in", "topic"}
+topic3={"terms", "in", "topic"}
 
 
 DATA_DIR = Path(__file__).parent / "messages"
@@ -64,6 +64,45 @@ c2=Counter(ngrams(words,3))
 bijectTotal.update(c)
 trijectTotal.update(c2)
 allSentences=all_values
+
+
+#setup topic term lists for efficency
+
+def notPersonal(sentence):
+   if ("you" in sentence):
+      return False
+   elif ("your" in sentence or "youre" in sentence or "you're" in sentence):
+      return False
+   elif("him" in sentence or "he" in sentence):
+      return False
+   elif ("her" in sentence or "she" in sentence):
+      return False
+   elif ("we" in sentence):
+         return False
+   elif ("mom" in sentence or "dad" in sentence or "brother" in sentence):
+            return False
+   else:
+      return True
+
+def createTermList2(allSentences,searchTerm):
+  searchTermSentences=[]
+  for sentence in allSentences:
+    sentenceList=sentence.split()
+    if searchTerm.lower() in sentence.lower():
+      editedSentence=filterList(sentenceList)
+      if (notPersonal(editedSentence)):
+        searchTermSentences.append(editedSentence)
+  return searchTermSentences
+
+def listFromSet(topicSet):
+   resList=[]
+   for subTopic in topicSet:
+      resList+=createTermList2(allSentences,subTopic)
+   return resList
+
+topic1List=listFromSet(topic1)
+topic2List=listFromSet(topic2)
+topic3List=listFromSet(topic3)
 
 
 #functions helping filtering and searching
@@ -132,7 +171,7 @@ def notPersonal(sentence):
       return False
    elif ("we" in sentence):
          return False
-   elif ("mom" in sentence or "dad" in sentence or "brother" in sentence):
+   elif (#additional terms to remove):
             return False
    else:
       return True
@@ -142,16 +181,6 @@ def createTermList(allSentences,searchTerm):
   for sentence in allSentences:
     sentenceList=sentence.split()
     if searchTerm.lower() in sentence.lower() and (searchTerm.lower().split()==sentence.lower().split()[:3] or searchTerm.lower().split()==sentence.lower().split()[:2]):
-      editedSentence=filterList(sentenceList)
-      if (notPersonal(editedSentence)):
-        searchTermSentences.append(editedSentence)
-  return searchTermSentences
-
-def createTermList2(allSentences,searchTerm):
-  searchTermSentences=[]
-  for sentence in allSentences:
-    sentenceList=sentence.split()
-    if searchTerm.lower() in sentence.lower():
       editedSentence=filterList(sentenceList)
       if (notPersonal(editedSentence)):
         searchTermSentences.append(editedSentence)
@@ -182,7 +211,7 @@ searchBases=getUppercaseNgrams(bijectTotal,trijectTotal)
 
 searchBase=""
 def search(query):
-   if (#hardcode around ngrams to not search ever for personal sercurity):
+   if (#filter out specific ngrams):
       return query
    for ngram in searchBases:
         nTerm,num=ngram
@@ -224,27 +253,33 @@ def inTopic(word,topicSet):
    return False
 
 def guessTopic(sentence):
-   searchSet=set()
+   topicSentences=[]
    words = set(re.findall(r'\b\w+\b', sentence.lower()))
    for word in words:
       baseWord=stripToBase(word)
-      if (inTopic(baseWord,topic1)):
-         searchSet.update(topic1)
-      if(inTopic(baseWord,topic2)):
-         searchSet.update(topic2)
-      if(inTopic(baseWord,topic3)):
-         searchSet.update(topic3)
-   return searchSet
+      if (inTopic(baseWord,art)):
+         topicSentences+=artList
+      if(inTopic(baseWord,sports)):
+         topicSentences+=sportsList
+      if(inTopic(baseWord,romance)):
+         topicSentences+=romanceList
+      if(inTopic(baseWord,feeling)):
+         topicSentences+=feelingList
+      if(inTopic(baseWord,slang)):
+         topicSentences+=slangList
+      if(inTopic(baseWord,health)):
+         topicSentences+=healthList
+      if(inTopic(baseWord,school)):
+         topicSentences+=schoolList
+   return topicSentences
 
 
 
 def otherResults(sentence,query):
    relatedRes=[]
-   topicSet=guessTopic(sentence)
-   if (topicSet!=set()):
-      possibleSentences=[]
-      for term in topicSet:
-         possibleSentences+=createTermList2(allSentences,term)
+   topicList=guessTopic(sentence)
+   if (topicList!=[]):
+      possibleSentences=topicList
       for i in range(5):
          relatedRes.append(displayRandomSentence2(possibleSentences))
    else:
@@ -264,4 +299,3 @@ while (qNoCon.lower()!="quit"):
    print(otherResults(searchResult, qNoCon))
    question=input("Enter term. Type 'quit' to exit: ")
    qNoCon=re.sub(r'[^a-zA-Z0-9\s]', '', question)
-
