@@ -9,22 +9,25 @@ Link to [video documentation](https://youtu.be/chFs86yV6M4)
 
 ## Documentation:
 
-<img width="765" height="215" alt="Screenshot 2026-11-29 224106" src="https://github.com/user-attachments/assets/215f751c-cd9b-4e6d-83e8-664a726ea27e" /><br>
+<img width="745" height="251" alt="Screenshot 2026-11-30 182020" src="https://github.com/user-attachments/assets/fa45b94d-d6cf-46d1-b043-ab3cbf3a33d5" /><br>
 
 A user begins typing a phrase on the homepage. Pressing the 'enter' key or clicking the *Search* button, if the two or three word phrase is a common one I have said, it fills in the rest of the input with a statement I have said. **The font is my handwriting!**<br>
 
-<img width="765" height="215" alt="Screenshot 2026-11-29 224135" src="https://github.com/user-attachments/assets/d4c6da33-6ad8-45cd-8d0b-aec06d44d784" /><br>
+<img width="745" height="251" alt="Screenshot 2026-11-30 182216" src="https://github.com/user-attachments/assets/fdb4578e-8a3e-49ec-beee-bd50a3b3a3e2" />
+<img width="746" height="251" alt="Screenshot 2026-11-30 182232" src="https://github.com/user-attachments/assets/344ddf74-e00c-4ece-ac13-370a2b861f80" /><br>
 
 The *A Closer Look* button sends viewers to a page of the two and three phrase words that will prompt a result.<br>
 
-<img width="765" height="205" alt="Screenshot 2026-11-27 205356" src="https://github.com/user-attachments/assets/118755a5-85b1-4285-8756-09c9f72cfb4a" /><br>
+<img width="746" height="250" alt="Screenshot 2026-11-30 182148" src="https://github.com/user-attachments/assets/cd5b051d-07d1-45b6-a5f3-c3a2a81ed61c" />
 
 The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky" button. When a phrase is typed, it shows a sentence I have said starting with the phrase and generates 5 sentences that I have said that are either related topically or share the same starting phrase.<br>
 
-<img width="765" height="215" alt="Screenshot 2026-11-29 225450" src="https://github.com/user-attachments/assets/e9781bce-1a18-43ac-9ccd-78d61bd7977b" />
-<img width="767" height="212" alt="Screenshot 2026-11-29 230954" src="https://github.com/user-attachments/assets/020e3dea-0d32-4c30-af0f-ca95ae42bffe" /><br>
+<img width="744" height="253" alt="Screenshot 2026-11-30 182511" src="https://github.com/user-attachments/assets/d1e38e8f-631e-44f5-8240-b0b47116b5ea" />
+<img width="744" height="252" alt="Screenshot 2026-11-30 182455" src="https://github.com/user-attachments/assets/4a1bdae8-bd48-4ae4-86aa-81833d67dd34" /><br>
 
-I filtered out names and phrases that would reveal the information of those I spoke about for their security. It likely has flaws even after playing it for hours. I want the information revealed to pertain to me so I will edit as I go.
+I filtered out names and phrases that would reveal the information of those I spoke about for their security. It likely has flaws even after playing it for hours. I want the information revealed to pertain to me so I will edit as I go. 
+
+I have the infrastructure to deploy this if I want to, but right now it only exists for me, by me.
 
 <br>
 <br>
