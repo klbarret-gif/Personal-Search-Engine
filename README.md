@@ -7,17 +7,17 @@ Link to [video documentation](https://youtu.be/A8EZfyn9cew)
 
 ## Documentation:
 
-<img width="765" height="215" alt="Screenshot 2026-11-29 224106" src="https://github.com/user-attachments/assets/215f751c-cd9b-4e6d-83e8-664a726ea27e" />
+<img width="765" height="215" alt="Screenshot 2026-11-29 224106" src="https://github.com/user-attachments/assets/215f751c-cd9b-4e6d-83e8-664a726ea27e" /><br>
 
-I managed to emulate some aspects of a search engine using my messages from March 2023 to April 2026. This is over 150k messages. A user begins typing a phrase on the homepage. Pressing the 'enter' key or clicking the *Search* button, if the two or three word phrase is a common one I have said, it fills in the rest of the input with a statement I have said. **The font is my handwriting!**
+I managed to emulate some aspects of a search engine using my messages from March 2023 to April 2026. This is over 150k messages. A user begins typing a phrase on the homepage. Pressing the 'enter' key or clicking the *Search* button, if the two or three word phrase is a common one I have said, it fills in the rest of the input with a statement I have said. **The font is my handwriting!**<br>
 
-<img width="764" height="215" alt="Screenshot 2026-11-29 224135" src="https://github.com/user-attachments/assets/d4c6da33-6ad8-45cd-8d0b-aec06d44d784" />
+<img width="764" height="215" alt="Screenshot 2026-11-29 224135" src="https://github.com/user-attachments/assets/d4c6da33-6ad8-45cd-8d0b-aec06d44d784" /><br>
 
-The *A Closer Look* button sends viewers to a page of the two and three phrase words that will prompt a result. 
+The *A Closer Look* button sends viewers to a page of the two and three phrase words that will prompt a result.<br>
 
 <img width="765" height="205" alt="Screenshot 2026-11-27 205356" src="https://github.com/user-attachments/assets/118755a5-85b1-4285-8756-09c9f72cfb4a" /><br>
 
-The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky Button". When a phrase is typed, it shows a sentence I have said starting with the phrase and generates 5 sentences that I have said that are either related topically or share the same starting phrase. This part takes awhile to load unfortunately.
+The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky Button". When a phrase is typed, it shows a sentence I have said starting with the phrase and generates 5 sentences that I have said that are either related topically or share the same starting phrase. This part takes awhile to load unfortunately.<br>
 
 <img width="766" height="215" alt="Screenshot 2026-11-29 225450" src="https://github.com/user-attachments/assets/e9781bce-1a18-43ac-9ccd-78d61bd7977b" /><br>
 
