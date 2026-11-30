@@ -1,7 +1,4 @@
-#uses code from Stack Overflow, Visual Studio Code docs, Google, and Claude.ai
-#fill in slashed areas and general terms with user-specific information
-
-
+from os import terminal_size
 import re
 import random
 from collections import Counter
@@ -9,19 +6,21 @@ from itertools import tee, islice
 import pandas as pd
 import nltk
 from pathlib import Path
-nltk.download('names', quiet=True)  # one-time download, skipped if already present
+nltk.download('names', quiet=True)
 from nltk.corpus import names
 
-
-
 nameList = {n.lower() for n in names.words()}
-otherNameList=["list of names to remove for privacy"]
+otherNameList=[#insert names/terms not filtered by library to censor]
+
+topic1= {"set", "of", "related", "terms", "one"}
+topic2={"set", "of", "related", "terms", "two"}
+topic3={"set", "of", "related", "terms", "three"}
 
 
 DATA_DIR = Path(__file__).parent / "messages"
 
 frames=[]
-for i in range(151):
+for i in range(#num of files):
   index=i+1
   fileName="fileName"+str(index)+".csv"
   allMsg=pd.read_csv(DATA_DIR / fileName,usecols=["content"])
@@ -121,7 +120,7 @@ def getUppercaseNgrams(bijectTotal,trijectTotal):
 def notPersonal(sentence):
    if ("you" in sentence):
       return False
-   elif ("your" in sentence):
+   elif ("your" in sentence or "youre" in sentence or "you're" in sentence):
       return False
    elif("him" in sentence or "he" in sentence):
       return False
@@ -129,8 +128,8 @@ def notPersonal(sentence):
       return False
    elif ("we" in sentence):
          return False
-   // elif (additional filters if needed):
-   //          return False
+   elif ("mom" in sentence or "dad" in sentence or "brother" in sentence):
+            return False
    else:
       return True
 
@@ -179,18 +178,16 @@ searchBases=getUppercaseNgrams(bijectTotal,trijectTotal)
 
 searchBase=""
 def search(query):
-   //if (query.lower().strip()=="hardcoded bi or trigram here to avoid for personal security"):
-      //return query
+   if (#hardcode around ngrams to not search ever for personal sercurity):
+      return query
    for ngram in searchBases:
         nTerm,num=ngram
         nTermString=" ".join(nTerm)
         if (query.lower()==nTermString.lower()):
             searchTermSentences=createTermList(allSentences,query)
-            # print(searchTermSentences)
             result=displayRandomSentence(searchTermSentences,query)
             return result
    queryList=query.split()
-  #  print(queryList)
    editedQuery=filterList(queryList)
    return " ".join(editedQuery)
 
@@ -202,19 +199,6 @@ def displayData():
       resultString+=phrase+ ", "
    return resultString
 
-
-question=input("Enter term: ")
-qNoCon=re.sub(r'[^a-zA-Z0-9\s]', '', question)
-
-searchResult=search(qNoCon)
-print(searchResult)
-
-
-topics = {
-    "topic #1": {"phrases related to topic"},
-    "topic #2": {"phrases related to topic"},
-    "topic #3": {"phrases related to topic"}
-}
 
 def stripToBase(word):
    if (len(word)<2): return
@@ -230,31 +214,33 @@ def stripToBase(word):
       return word
 
 
+def inTopic(word,topicSet):
+   if word in topicSet:
+      return True
+   return False
 
-def guess_topic(sentence):
-    words = set(re.findall(r'\b\w+\b', sentence.lower()))
-    baseWords=set()
-
-    for word in words:
-       baseWords.add(stripToBase(word))
-
-    words=baseWords
-    
-    # Score each topic by counting matching words
-    scores = {topic: len(words & keywords) for topic, keywords in topics.items()}
-    best_topic = max(scores, key=scores.get)
-    
-    return best_topic if scores[best_topic] > 0 else "unknown"
+def guessTopic(sentence):
+   searchSet=set()
+   words = set(re.findall(r'\b\w+\b', sentence.lower()))
+   for word in words:
+      baseWord=stripToBase(word)
+      if (inTopic(baseWord,topic1)):
+         searchSet.update(topic1)
+      if(inTopic(baseWord,topic2)):
+         searchSet.update(topic2)
+      if(inTopic(baseWord,topic3)):
+         searchSet.update(topic3)
+   return searchSet
 
 
 
 def otherResults(sentence,query):
    relatedRes=[]
-   altTopic=guess_topic(sentence)
-   if (altTopic!="unknown"):
+   topicSet=guessTopic(sentence)
+   if (topicSet!=set()):
       possibleSentences=[]
-      for topic in topics[altTopic]:
-         possibleSentences+=createTermList2(allSentences,topic)
+      for term in topicSet:
+         possibleSentences+=createTermList2(allSentences,term)
       for i in range(5):
          relatedRes.append(displayRandomSentence2(possibleSentences))
    else:
@@ -263,5 +249,15 @@ def otherResults(sentence,query):
    return relatedRes
 
 
-print(otherResults(searchResult, qNoCon))
+# inputs and outputs
+
+question=input("Enter term. Type 'quit' to exit: ")
+qNoCon=re.sub(r'[^a-zA-Z0-9\s]', '', question)
+
+while (qNoCon.lower()!="quit"):
+   searchResult=search(qNoCon)
+   print(searchResult)
+   print(otherResults(searchResult, qNoCon))
+   question=input("Enter term. Type 'quit' to exit: ")
+   qNoCon=re.sub(r'[^a-zA-Z0-9\s]', '', question)
 
