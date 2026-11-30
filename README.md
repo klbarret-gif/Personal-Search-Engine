@@ -21,11 +21,9 @@ The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky But
 
 <img width="766" height="215" alt="Screenshot 2026-11-29 225450" src="https://github.com/user-attachments/assets/e9781bce-1a18-43ac-9ccd-78d61bd7977b" /><br>
 
-
-<br>
-
 I filtered out names and phrases that would reveal the information of those I spoke about for their security. It likely has flaws even after playing it for hours. I want the information revealed to pertain to me so I will edit as I go.
 
+<br>
 <br>
 
 ## Beginning experiment: Reviewing what I had last time and making it better
