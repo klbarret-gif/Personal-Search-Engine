@@ -1,5 +1,5 @@
 # All Access: A Personal Search Engine
-An experimental follow-up on the Personal Digital Lexicon from last semester. The final version uses Python to analyze the files, Flask to send them to an HTML file that directs a CSS file and Javascript file running p5.js. The layout is inspired by the Google homepage in 2007, my birth year. Attached is a version that works in the console.
+An experimental follow-up on the Personal Digital Lexicon from last semester where I put my messages to my best friend from March 2023 to April 2026 into a searchable profile. The project uses Python to analyze the files, Flask to send them to an HTML file that directs a CSS file and Javascript file running p5.js. The layout is inspired by the Google homepage in 2007, my birth year. Attached is a version that works in the console.
 
 Link to [video documentation](https://youtu.be/A8EZfyn9cew)
 
@@ -19,7 +19,8 @@ The *A Closer Look* button sends viewers to a page of the two and three phrase w
 
 The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky" button. When a phrase is typed, it shows a sentence I have said starting with the phrase and generates 5 sentences that I have said that are either related topically or share the same starting phrase. This part takes awhile to load unfortunately.<br>
 
-<img width="765" height="215" alt="Screenshot 2026-11-29 225450" src="https://github.com/user-attachments/assets/e9781bce-1a18-43ac-9ccd-78d61bd7977b" /><br>
+<img width="765" height="215" alt="Screenshot 2026-11-29 225450" src="https://github.com/user-attachments/assets/e9781bce-1a18-43ac-9ccd-78d61bd7977b" />
+<img width="767" height="212" alt="Screenshot 2026-11-29 230954" src="https://github.com/user-attachments/assets/020e3dea-0d32-4c30-af0f-ca95ae42bffe" /><br>
 
 I filtered out names and phrases that would reveal the information of those I spoke about for their security. It likely has flaws even after playing it for hours. I want the information revealed to pertain to me so I will edit as I go.
 
