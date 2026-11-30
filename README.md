@@ -17,7 +17,7 @@ The *A Closer Look* button sends viewers to a page of the two and three phrase w
 
 <img width="765" height="205" alt="Screenshot 2026-11-27 205356" src="https://github.com/user-attachments/assets/118755a5-85b1-4285-8756-09c9f72cfb4a" /><br>
 
-The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky Button". When a phrase is typed, it shows a sentence I have said starting with the phrase and generates 5 sentences that I have said that are either related topically or share the same starting phrase. 
+The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky Button". When a phrase is typed, it shows a sentence I have said starting with the phrase and generates 5 sentences that I have said that are either related topically or share the same starting phrase. This part takes awhile to load unfortunately.
 
 <img width="765" height="205" alt="Screenshot 2026-11-27 205519" src="https://github.com/user-attachments/assets/0e8726d8-a916-4cdf-bccb-287563df084d" /><br>
 
