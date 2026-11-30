@@ -1,5 +1,5 @@
 # All Access: A Personal Search Engine
-An experimental follow-up on the Personal Digital Lexicon from last semester where I put my messages to my best friend from March 2023 to April 2026 into a searchable profile. There are over 150k messages. In reviewing these messages out of their original context for hours and having to determine what to and not to show, this project made me think about our relationship to information and question how much agency we have in a digital world where data is a commodity.
+An experimental follow-up on the Personal Digital Lexicon from last semester where I put my messages to my best friend from March 2023 to April 2026 into a searchable profile. There are over 150k messages. This project took my thoughts out of the personal space they exist in and puts them out into the public. Despite it is not much different from how my personal data is collected and passed around by various tech companies, being the one to make these decisions made my data feel more real. As time went on, a project meant to show everything ended up being cleaned, reorganized, and filtered.
 
 The project uses Python to analyze the files, Flask to send them to an HTML file that directs a CSS file and Javascript file running p5.js. The layout is inspired by the Google homepage in 2007, my birth year. Attached is a version that works in the console.
 
