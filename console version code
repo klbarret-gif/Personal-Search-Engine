@@ -1,3 +1,7 @@
+#some code derived from Stack Overflow, Google, and Claude.ai
+#change generic terms and commented code to specific names to use
+
+
 from os import terminal_size
 import re
 import random
