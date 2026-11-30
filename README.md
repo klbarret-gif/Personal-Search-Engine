@@ -7,8 +7,7 @@ Link to [video documentation](https://youtu.be/A8EZfyn9cew)
 
 ## Documentation:
 
-<img width="765" height="205" alt="Screenshot 2026-11-27 205107" src="https://github.com/user-attachments/assets/7568e50b-1d49-464d-883d-867a24273cf3" />
-
+<img width="765" height="215" alt="Screenshot 2026-11-29 224106" src="https://github.com/user-attachments/assets/215f751c-cd9b-4e6d-83e8-664a726ea27e" />
 
 I managed to emulate some aspects of a search engine using my messages from March 2023 to April 2026. This is over 150k messages. A user begins typing a phrase on the homepage. Pressing the 'enter' key or clicking the *Search* button, if the two or three word phrase is a common one I have said, it fills in the rest of the input with a statement I have said. **The font is my handwriting!**
 
