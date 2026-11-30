@@ -3,7 +3,7 @@ An experimental follow-up on the Personal Digital Lexicon from last semester whe
 
 The project uses Python to analyze the files, Flask to send them to an HTML file that directs a CSS file and Javascript file running p5.js. The layout is inspired by the Google homepage in 2007, my birth year. Attached is a version that works in the console.
 
-Link to [video documentation](https://youtu.be/A8EZfyn9cew)
+Link to [video documentation](https://youtu.be/chFs86yV6M4)
 
 *Some code is from users on Stack Overflow, W3Schools, Flask tutorial on Visual Studio Code, Google, and Claude.ai. Stack Overflow and W3Schools sourced the ngram function and use of Counter. The Flask tutorial, Google, and Claude.ai were used for implementing the communication between the Python and Javascript file. Google and Claude.ai helped in implementing a name library to filter out personally identifying information and gave me some ideas on how to organize sentences into topics (though I opted to do something a little different). The chrome extension Discrub was used to scrape the messages into csv files. The rest was done by me. I did not share any personal information or files with AI or Google when consulted. I would just state I had a data type a function either used or returned*
 
