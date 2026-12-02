@@ -27,7 +27,7 @@ The *I'm Curious* button on the homepage acts as Google's "I'm Feeling Lucky" bu
 
 I filtered out names and phrases that would reveal the information of those I spoke about for their security. It likely has flaws even after playing it for hours. I want the information revealed to pertain to me so I will edit as I go. 
 
-I have the infrastructure to deploy this if I want to, but right now it only exists for me, by me.
+I have the infrastructure to deploy this if I want to, but right now it only exists for me.
 
 <br>
 <br>
